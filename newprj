@@ -1,0 +1,15 @@
+for i in {1..10}
+do
+  mkdir repo$i
+  cd repo$i
+
+  git init
+  echo "# repo$i" > README.md
+  git add .
+  git commit -m "Initial commit"
+
+  gh repo create repo$i --public --source=. --remote=origin --push
+
+  cd ..
+done
+
